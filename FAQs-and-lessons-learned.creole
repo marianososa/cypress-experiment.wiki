@@ -17,7 +17,7 @@ What this block does is ask cypress to preserve the cookie for csrftoken and kee
 More information about cookies handling is present in the [[https://docs.cypress.io/api/cypress-api/cookies#Preserve-Once|Cypress - Cookies documentation]]
 
 * In one of the cases, a redirection after a link was pressed was performed in the real browser but in cypress this redirection was not automatically performed because a XHR action was not performed correctly. As workaround, **cy.intercept** action was implemented calling the corresponding URL as follows:
-{{{cy.intercept('GET', '/logout', (req) => {
+{{{ cy.intercept('GET', '/logout', (req) => {
       req.redirect('/login');
-    });}}}
+    }); }}}
 This intercept action acts as a 'listener' waiting for the logout action to be performed, once the action is triggered, the listener executes the redirection to the login page.
