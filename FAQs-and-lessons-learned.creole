@@ -1,0 +1,23 @@
+The following document describes some of the lessons learned that we acquired after struggling with some issues during the automation of the site.
+
+* After migrating to cypress 10, the cucumber preprocessor throws an error related to the stepsDefinitions folder. 
+This was solved by adding the following line into the package.json file  
+`  "cypress-cucumber-preprocessor": {`
+    `"nonGlobalStepDefinitions": true,`
+    `"stepDefinitions": "./cypress/e2e"`
+  `}`
+
+* When trying to run the tests after removing the cucumber pre-processor (this is not apparently related to cucumber but it started happening right after we removed this library) all our tests started failing because of the following error thrown by the web site:
+{{{Forbidden (403) - CSRF verification failed. Request aborted. You are seeing this message because this site requires CSRF cookie when submitting forms.}}}
+This issue was solved by adding this block inside the **support/e2e.js** file
+{{{Cypress.Cookies.defaults({
+  preserve: 'csrftoken',
+});}}}
+What this block does is ask cypress to preserve the cookie for csrftoken and keep the session active.
+More information about cookies handling is present in the [[https://docs.cypress.io/api/cypress-api/cookies#Preserve-Once|Cypress - Cookies documentation]]
+
+* In one of the cases, a redirection after a link was pressed was performed in the real browser but in cypress this redirection was not automatically performed because a XHR action was not performed correctly. As workaround, **cy.intercept** action was implemented calling the corresponding URL as follows:
+{{{cy.intercept('GET', '/logout', (req) => {
+      req.redirect('/login');
+    });}}}
+This intercept action acts as a 'listener' waiting for the logout action to be performed, once the action is triggered, the listener executes the redirection to the login page.
