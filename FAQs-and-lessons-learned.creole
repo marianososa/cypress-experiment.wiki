@@ -21,3 +21,9 @@ More information about cookies handling is present in the [[https://docs.cypress
       req.redirect('/login');
     }); }}}
 This intercept action acts as a 'listener' waiting for the logout action to be performed, once the action is triggered, the listener executes the redirection to the login page.
+
+* While currently having cypress 9 and cloning a repo that is using cypress 10, you still have to run the commands to install cypress 10 since it is not enough to only clone the repo.
+
+* While dealing with uppercase and lowercase issues when validating a string in a .contains() function, you can use the already existing method { matchCase: false } to make sure the string is correct regardless the capitalization.
+
+* In order to populate a field that requires attaching a file, you can use the .selectfile() command, where you can insert a fixture file, multiple fixture files, or you can insert a dynamically created file in the test (from 9.3.0 version).
